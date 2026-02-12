@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Top Secret Valentine Mission 💘</title>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ff6f91, #ff9671);
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: 2.5em;
+}
+
+.subtitle {
+    font-size: 1.2em;
+}
+
+#countdown {
+    font-size: 1.5em;
+    margin: 20px;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin: 30px;
+}
+
+.card {
+    background: white;
+    color: #333;
+    width: 260px;
+    padding: 15px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.card h3 {
+    color: #ff4d6d;
+}
+
+button {
+    background: #ff4d6d;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #d6336c;
+}
+
+.result {
+    display: none;
+    margin-top: 30px;
+    font-size: 1.5em;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+</style>
+</head>
+<body>
+
+<h1>💘 Valentine Mission Selection 💘</h1>
+<p class="subtitle">Choose wisely... cuddle levels depend on it 😏</p>
+
+<div id="countdown"></div>
+
+<div class="container">
+
+    <div class="card">
+        <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+        <h3>🍷 Fancy Romantic Dinner</h3>
+        <p>Warning: intense eye contact and hand holding.</p>
+        <button onclick="selectDate('Fancy Romantic Dinner 🍷')">Pick Me</button>
+    </div>
+
+    <div class="card">
+        <img src="https://media.giphy.com/media/3o6Zt481isNVuQI1l6/giphy.gif">
+        <h3>🎬 Cozy Movie Night</h3>
+        <p>Blanket stealing competition begins.</p>
+        <button onclick="selectDate('Cozy Movie Night 🎬')">Pick Me</button>
+    </div>
+
+    <div class="card">
+        <img src="https://media.giphy.com/media/l0MYGb1LuZ3n7dRnO/giphy.gif">
+        <h3>🌅 Sunset Picnic</h3>
+        <p>Romantic vibes + me pretending I packed everything.</p>
+        <button onclick="selectDate('Sunset Picnic 🌅')">Pick Me</button>
+    </div>
+
+    <div class="card">
+        <img src="https://media.giphy.com/media/26u4b45b8KlgAB7iM/giphy.gif">
+        <h3>🎡 Fun Adventure Date</h3>
+        <p>Laughing, chaos, maybe mild embarrassment.</p>
+        <button onclick="selectDate('Fun Adventure Date 🎡')">Pick Me</button>
+    </div>
+
+    <div class="card">
+        <img src="https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif">
+        <h3>🎁 ??? Mystery Date ???</h3>
+        <p>Risk level: unknown. Excitement level: 1000%.</p>
+        <button onclick="selectDate('Secret Mystery Date 🎁🤫')">I'm Feeling Brave</button>
+    </div>
+
+</div>
+
+<div class="result" id="result"></div>
+
+<script>
+// ================= COUNTDOWN =================
+const targetDate = new Date("Feb 14, 2026 18:00:00").getTime();
+
+setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+    document.getElementById("countdown").innerHTML =
+        "⏳ Countdown to Valentine’s Day: " +
+        days + "d " + hours + "h " + minutes + "m ";
+
+}, 1000);
+
+// ================= SELECTION =================
+function selectDate(choice) {
+
+    // 🎉 CONFETTI EXPLOSION
+    confetti({
+        particleCount: 200,
+        spread: 100,
+        origin: { y: 0.6 }
+    });
+
+    // Cute message for her
+    const resultDiv = document.getElementById("result");
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML =
+        "😌 Ooooh interesting choice...<br><br>" +
+        "Your Valentine mission has been officially locked in 💘<br>" +
+        "Prepare yourself.";
+
+    // 🤫 Secretly send result to YOU
+    fetch("https://formspree.io/f/xzdaepqn", {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            selected_date: choice,
+            timestamp: new Date().toLocaleString()
+        })
+    });
+}
+</script>
+
+</body>
+</html>
